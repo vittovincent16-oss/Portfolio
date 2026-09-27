@@ -1,4 +1,12 @@
-/* BASE & TYPOGRAPHY - DARK THEME & RESPONSIVE FLUIDITY */
+.portfolio-container {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background-color: #000;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -138,12 +146,26 @@ body {
   letter-spacing: -1px;
 }
 
+/* BRIGHT METALLIC SILVER TEXT WITH BLACK CONTRAST SHADOW (NO BORDER) */
 .typing-container {
-  font-size: clamp(1rem, 2vw, 1.2rem);
-  margin-bottom: 40px;
-  opacity: 0.9;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  margin-bottom: 35px;
   max-width: 600px;
   min-height: 80px;
+}
+
+.typing-container p,
+.typing-container span {
+  color: #e2e8f0; /* Bright crisp silver */
+  font-weight: 500;
+  line-height: 1.6;
+  text-shadow: 
+    -1px -1px 0 #000000,  
+     1px -1px 0 #000000,
+    -1px  1px 0 #000000,
+     1px  1px 0 #000000,
+     0 2px 12px rgba(0, 0, 0, 0.95),
+     0 0 20px rgba(0, 0, 0, 1);
 }
 
 .hero-right {
@@ -209,6 +231,79 @@ body {
 .cta-button:hover {
   transform: translateY(-2px);
   box-shadow: 0 10px 20px rgba(255,255,255,0.2);
+}
+
+/* SLEEK GLASSMORPHISM AUDIO PLAYER CARD */
+.hero-audio-card {
+  margin-top: 25px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 18px;
+  background: rgba(15, 15, 15, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  max-width: 360px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.hero-audio-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.audio-album-cover {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.audio-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+.audio-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.audio-artist {
+  font-size: 0.78rem;
+  color: #a1a1aa;
+}
+
+.audio-play-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: #ffffff;
+  color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.audio-play-btn:hover {
+  transform: scale(1.08);
+  background: #e2e8f0;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
 }
 
 /* INFINITE CAROUSELS */
@@ -632,6 +727,10 @@ body {
 
   .typing-container {
     margin: 0 auto 30px auto;
+  }
+
+  .hero-audio-card {
+    margin: 25px auto 0 auto;
   }
 
   .desktop-only {

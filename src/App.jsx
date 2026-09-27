@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { TypeAnimation } from 'react-type-animation';
 import { 
   FaFacebook, FaInstagram, FaTiktok, FaGithub, 
-  FaFacebookMessenger, FaBriefcase, FaCode, FaHeart 
+  FaFacebookMessenger, FaBriefcase, FaCode, FaHeart,
+  FaPlay, FaPause, FaMusic 
 } from 'react-icons/fa';
 import { SiGmail } from 'react-icons/si';
 import { MdEmail, MdSmartphone, MdMenu, MdClose } from 'react-icons/md';
@@ -14,6 +15,18 @@ const TECHNOLOGIES = ['Python', 'React', 'Java', 'C', 'C#', 'HTML', 'CSS', 'Java
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const audioRef = useRef(null);
+
+  const togglePlayAudio = () => {
+    if (!audioRef.current) return;
+    if (isPlaying) {
+      audioRef.current.pause();
+    } else {
+      audioRef.current.play();
+    }
+    setIsPlaying(!isPlaying);
+  };
 
   const scrollTo = (id) => {
     const element = document.getElementById(id);
@@ -105,6 +118,8 @@ export default function App() {
             variants={fadeUp}
           >
             <h1>Hello, I'm Vincent.</h1>
+            
+            {/* VISIBLE SILVER TYPING CONTAINER */}
             <div className="typing-container">
               <TypeAnimation
                 sequence={[
@@ -115,9 +130,36 @@ export default function App() {
                 cursor={true}
               />
             </div>
+
             <button className="cta-button" onClick={() => scrollTo('about')}>
               Learn More About Me
             </button>
+
+            {/* AUDIO PLAYER BELOW BUTTON */}
+            <div className="hero-audio-card">
+              <img 
+                src={`${import.meta.env.BASE_URL}STRUCT.jpg`} 
+                alt="Album Cover" 
+                className="audio-album-cover" 
+              />
+              <div className="audio-info">
+                <span className="audio-title">STRUCT</span>
+                <span className="audio-artist">UdieNnx</span>
+                {}
+                <audio
+                  ref={audioRef}
+                  src={`${import.meta.env.BASE_URL}STRUCT.mp3`}
+                  onEnded={() => setIsPlaying(false)}
+                />
+              </div>
+              <button 
+                className="audio-play-btn" 
+                onClick={togglePlayAudio} 
+                aria-label={isPlaying ? "Pause Music" : "Play Music"}
+              >
+                {isPlaying ? <FaPause size={14} /> : <FaPlay size={14} style={{ marginLeft: '2px' }} />}
+              </button>
+            </div>
           </motion.div>
 
           <motion.div 
@@ -137,7 +179,7 @@ export default function App() {
               whileDrag={{ scale: 1.1, cursor: "grabbing" }}
             >
               <div className="drag-hint">Drag me!</div>
-              <img src="/profile.jfif" alt="Vincent Profile" className="profile-image" />
+              <img src={`${import.meta.env.BASE_URL}profile.jfif`} alt="Vincent Profile" className="profile-image" />
             </motion.div>
           </motion.div>
         </div>
@@ -193,21 +235,21 @@ export default function App() {
           {[
             { 
               title: "First Portfolio", 
-              img: "/firstportfolio.png", 
+              img: `${import.meta.env.BASE_URL}firstportfolio.png`, 
               desc: "My first personal portfolio website, built using HTML, CSS, and JavaScript. This project helped me develop my foundation in front-end web development and responsive website design.",
               link: "https://vittovincent16-oss.github.io/HeniXv2/",
               isAvailable: true
             },
             { 
               title: "Second Portfolio", 
-              img: "/secondportfolio.jfif", 
+              img: `${import.meta.env.BASE_URL}secondportfolio.jfif`, 
               desc: "My second portfolio website, created to improve my design, development, and user interface skills while exploring more modern layouts and interactions.",
               link: "",
               isAvailable: true
             },
             { 
               title: "Website Project", 
-              img: "/sociaa.jfif", 
+              img: `${import.meta.env.BASE_URL}sociaa.jfif`, 
               desc: "Another website project showcasing a wider range of my skills, creativity, and growth as a developer through modern design and web development.",
               link: "#",
               isAvailable: false
