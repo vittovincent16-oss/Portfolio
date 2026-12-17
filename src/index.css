@@ -8,5 +8,5 @@ html, body, #root {
   width: 100%;
   min-height: 100vh;
   background-color: #000;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
