@@ -47,7 +47,7 @@
   transform-style: preserve-3d;
   display: grid;
   place-items: center;
-  border-radius: 22px;
+  border-radius: 14px;
   overflow: hidden;
   will-change: transform, filter;
 }
@@ -58,38 +58,53 @@
   border-radius: inherit;
   overflow: hidden;
   background: #0a0a0a;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.36);
   transform: translateZ(0);
   cursor: grab;
   touch-action: pan-y;
 }
-.mzaCard::before {
-  content: "";
+
+/* Desktop project card: crisp real <img> background + bottom readable vignette (no broken translateZ(-60px)) */
+.mzaCard--project .mzaCard-media {
   position: absolute;
-  inset: -2%;
-  background-image: var(--mzaCard-bg);
-  background-size: cover;
-  background-position: center;
-  filter: grayscale(100%) contrast(1.06) brightness(0.75);
-  transform: translateZ(-60px) scale(1.18)
-    translate3d(var(--mzaParBgX, 0px), var(--mzaParBgY, 0px), 0);
-  transition: transform 800ms cubic-bezier(0.2, 0.7, 0, 1),
-    filter 800ms cubic-bezier(0.2, 0.7, 0, 1);
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #0a0a0a;
 }
-.mzaCard::after {
+.mzaCard--project .mzaCard-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  filter: contrast(1.04) brightness(0.84);
+  transform: scale(1.08) translate3d(var(--mzaParBgX, 0px), var(--mzaParBgY, 0px), 0);
+  transition: transform 800ms cubic-bezier(0.2, 0.7, 0, 1),
+    filter 600ms cubic-bezier(0.2, 0.7, 0, 1);
+  pointer-events: none;
+}
+.mzaCard--project .mzaCard-media::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(0, 0, 0, 0.35),
-    rgba(0, 0, 0, 0.5) 45%,
-    rgba(0, 0, 0, 0.72) 100%
+    rgba(0, 0, 0, 0.45) 0%,
+    rgba(0, 0, 0, 0.12) 38%,
+    rgba(0, 0, 0, 0.62) 72%,
+    rgba(0, 0, 0, 0.88) 100%
   );
+  pointer-events: none;
 }
+.mzaCard--project .mzaCard-body {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+}
+
 .mzaCard-head {
   position: absolute;
   inset: 22px 22px auto 22px;
@@ -101,17 +116,17 @@
   font-weight: 800;
   letter-spacing: 0.2px;
   font-size: clamp(22px, 3.1vw, 38px);
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
   line-height: 110%;
 }
 .mzaCard-kicker {
-  margin: 0.5rem 0 0;
-  color: #d4d4d4;
+  margin: 0.45rem 0 0;
+  color: #e5e5e5;
   font-size: clamp(12px, 1.5vw, 13px);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
 }
 .mzaCard-text {
   display: -webkit-box;
@@ -123,14 +138,27 @@
   inset: auto 22px 84px 22px;
   z-index: 2;
   max-width: 60ch;
-  background-color: rgba(0, 0, 0, 0.62);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  padding: 18px 20px;
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.18) 0%,
+      rgba(255, 255, 255, 0.04) 35%,
+      rgba(255, 255, 255, 0.09) 100%
+    ),
+    rgba(8, 8, 8, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+  padding: 16px 20px;
+  backdrop-filter: blur(18px) brightness(1.1) contrast(1.06);
+  -webkit-backdrop-filter: blur(18px) brightness(1.1) contrast(1.06);
   border-radius: 12px;
   text-wrap: balance;
-  color: #e5e5e5;
+  color: #e8e8e8;
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
 .mzaCard-actions {
   position: absolute;
@@ -140,10 +168,10 @@
 .mzaBtn {
   appearance: none;
   border: 1px solid #ffffff;
-  border-radius: 999px;
-  padding: 12px 24px;
+  border-radius: 12px;
+  padding: 11px 24px;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   color: #000000;
   background: #ffffff;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
@@ -153,7 +181,7 @@
 .mzaBtn:hover {
   background: #e5e5e5;
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 24px rgba(255, 255, 255, 0.22);
 }
 .mzaBtn:active {
   transform: translateY(0);
@@ -175,11 +203,14 @@
   position: relative;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(15, 15, 15, 0.72);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.04) 55%, rgba(255, 255, 255, 0.12)),
+    rgba(12, 12, 12, 0.56);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 20px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(16px) brightness(1.12);
+  -webkit-backdrop-filter: blur(16px) brightness(1.12);
   color: #ffffff;
   font-size: 22px;
   display: grid;
@@ -218,7 +249,7 @@
 .mzaCarousel-dot {
   width: 11px;
   height: 11px;
-  border-radius: 999px;
+  border-radius: 4px;
   background: rgba(255, 255, 255, 0.25);
   border: 0;
   cursor: pointer;
@@ -249,12 +280,12 @@
   background: #ffffff;
 }
 
-.mzaCarousel-slide[data-state="active"] .mzaCard::before {
-  filter: grayscale(100%) contrast(1.1) brightness(0.85);
+.mzaCarousel-slide[data-state="active"] .mzaCard--project .mzaCard-img {
+  filter: contrast(1.06) brightness(0.96);
 }
 .mzaCarousel-slide[data-state="active"] .mzaCard {
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75);
-  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.78);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 .mzaPar-1,
@@ -309,13 +340,13 @@
   place-items: center;
   overflow: visible;
 }
+.mzaCarousel--short .mzaCard-body {
+  display: grid;
+  place-items: center;
+}
 .mzaCarousel--short .mzaCarousel-slide[data-state="active"] .mzaCard {
   border: none;
   box-shadow: none;
-}
-.mzaCarousel--short .mzaCard::before,
-.mzaCarousel--short .mzaCard::after {
-  display: none;
 }
 .mzaCarousel--short .mzaCard-head {
   position: static;
@@ -375,46 +406,97 @@ a.mzaBtn {
   }
   .mzaCard-text {
     inset: auto 18px 78px 18px;
-    padding: 15px 18px;
+    padding: 14px 16px;
   }
 }
 
+/* Mobile: clean stacked card (top full-visibility image + bottom text panel, ZERO overlap!) */
 @media (max-width: 850px) {
   .mzaCarousel {
-    height: clamp(410px, 65vh, 540px);
+    height: clamp(460px, 72vh, 580px);
     padding: 0 10px;
   }
   .mzaCarousel--short {
     height: clamp(130px, 18vh, 170px);
   }
-  .mzaCard-head {
-    inset: 16px 16px auto 16px;
+  .mzaCard--project {
+    display: flex;
+    flex-direction: column;
+    background: #0a0a0a;
   }
-  .mzaCard-title {
-    font-size: clamp(21px, 5.2vw, 30px);
+  .mzaCard--project .mzaCard-media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    flex: 0 0 46%;
+    min-height: 175px;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .mzaCard--project .mzaCard-media::after {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 60%, rgba(10, 10, 10, 0.55) 100%);
+  }
+  .mzaCard--project .mzaCard-img {
+    transform: scale(1.02);
+    filter: contrast(1.04) brightness(0.98);
+    object-position: center;
+  }
+  .mzaCard--project .mzaCard-body {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 16px 16px;
+    background: linear-gradient(180deg, #0d0d0d 0%, #070707 100%);
+  }
+  .mzaCard--project .mzaCard-head,
+  .mzaCard--project .mzaCard-text,
+  .mzaCard--project .mzaCard-actions {
+    position: static;
+    inset: auto;
+    transform: none;
+  }
+  .mzaCard--project .mzaCard-title {
+    font-size: clamp(19px, 5vw, 25px);
+    text-shadow: none;
+  }
+  .mzaCard--project .mzaCard-kicker {
+    margin-top: 4px;
+    font-size: 11px;
+    color: #a3a3a3;
+    text-shadow: none;
+  }
+  .mzaCard--project .mzaCard-text {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    max-width: none;
+    color: #d4d4d4;
+    line-clamp: 3;
+    -webkit-line-clamp: 3;
+  }
+  .mzaCard--project .mzaCard-actions {
+    margin-top: auto;
   }
   .mzaCarousel--short .mzaCard-title {
     font-size: clamp(22px, 6vw, 34px);
   }
-  .mzaCard-kicker {
-    font-size: 12px;
-  }
-  .mzaCard-text {
-    inset: auto 16px 74px 16px;
-    padding: 13px 15px;
-    font-size: 0.9rem;
-    line-height: 1.45;
-    max-width: none;
-  }
-  .mzaCard-actions {
-    inset: auto 16px 16px 16px;
-  }
   .mzaBtn {
-    padding: 11px 20px;
-    font-size: 0.9rem;
+    padding: 10px 18px;
+    font-size: 0.86rem;
   }
   .mzaCarousel-pagination {
-    bottom: max(18px, env(safe-area-inset-bottom));
+    bottom: max(16px, env(safe-area-inset-bottom));
     gap: 8px;
   }
   .mzaCarousel-dot {
@@ -425,8 +507,12 @@ a.mzaBtn {
 
 @media (max-width: 420px) {
   .mzaCarousel {
-    height: clamp(390px, 62vh, 480px);
+    height: clamp(440px, 70vh, 520px);
     padding: 0 8px;
+  }
+  .mzaCard--project .mzaCard-media {
+    flex: 0 0 44%;
+    min-height: 155px;
   }
   .mzaCarousel--short {
     height: 135px;
@@ -437,22 +523,6 @@ a.mzaBtn {
   }
   .mzaCarousel--short .mzaCarousel-pagination {
     gap: 6px;
-  }
-}
-
-@media (max-height: 400px) {
-  .mzaCard-text {
-    display: none;
-  }
-}
-@media (max-height: 280px) {
-  .mzaCard-kicker {
-    display: none;
-  }
-}
-@media (max-height: 240px) {
-  .mzaBtn {
-    display: none;
   }
 }
 

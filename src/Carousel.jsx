@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import MzaCarousel from './MzaCarousel';
 import './MzaCarousel.css';
 
-// slides: [{ title, kicker, text, bg (CSS background-image value), action (optional JSX) }]
+// slides: [{ title, kicker, text, img, bg, action (optional JSX) }]
 export default function Carousel({ slides, label, short = false }) {
   const rootRef = useRef(null);
 
@@ -46,13 +46,29 @@ export default function Carousel({ slides, label, short = false }) {
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${slides.length}`}
             >
-              <div className="mzaCard" style={s.bg ? { '--mzaCard-bg': s.bg } : undefined}>
-                <header className="mzaCard-head mzaPar-1">
-                  <h3 className="mzaCard-title">{s.title}</h3>
-                  {s.kicker && <p className="mzaCard-kicker">{s.kicker}</p>}
-                </header>
-                {s.text && <p className="mzaCard-text mzaPar-2">{s.text}</p>}
-                {s.action && <footer className="mzaCard-actions mzaPar-3">{s.action}</footer>}
+              <div
+                className={`mzaCard${!short ? ' mzaCard--project' : ''}`}
+                style={s.bg ? { '--mzaCard-bg': s.bg } : undefined}
+              >
+                {!short && s.img && (
+                  <div className="mzaCard-media">
+                    <img
+                      className="mzaCard-img"
+                      src={s.img}
+                      alt={s.title}
+                      loading="lazy"
+                      draggable={false}
+                    />
+                  </div>
+                )}
+                <div className="mzaCard-body">
+                  <header className="mzaCard-head mzaPar-1">
+                    <h3 className="mzaCard-title">{s.title}</h3>
+                    {s.kicker && <p className="mzaCard-kicker">{s.kicker}</p>}
+                  </header>
+                  {s.text && <p className="mzaCard-text mzaPar-2">{s.text}</p>}
+                  {s.action && <footer className="mzaCard-actions mzaPar-3">{s.action}</footer>}
+                </div>
               </div>
             </article>
           ))}
