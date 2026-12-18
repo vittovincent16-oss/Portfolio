@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <defs>
+    <radialGradient id="g3" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#2e2a38"/>
+      <stop offset="100%" stop-color="#06070a"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#g3)"/>
+  <polygon points="400,126 472,168 472,252 400,294 328,252 328,168" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2" fill="#ffffff" fill-opacity="0.06"/>
+  <polygon points="400,158 444,184 444,236 400,262 356,236 356,184" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1.5"/>
+  <rect x="28" y="28" width="744" height="464" rx="18" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
+  <text x="400" y="345" text-anchor="middle" fill="#ffffff" font-family="Inter,Segoe UI,sans-serif" font-size="22" font-weight="700" letter-spacing="4">ACHIEVEMENT 03</text>
+  <text x="400" y="378" text-anchor="middle" fill="#a1a1aa" font-family="Inter,Segoe UI,sans-serif" font-size="14" letter-spacing="2">REPLACE WITH YOUR PHOTO</text>
+</svg>

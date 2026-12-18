@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <defs>
+    <radialGradient id="g1" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#2b2f3a"/>
+      <stop offset="100%" stop-color="#06070a"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="800" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#g1)"/>
+  <circle cx="400" cy="215" r="145" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
+  <circle cx="400" cy="215" r="95" stroke="#ffffff" stroke-opacity="0.22" stroke-dasharray="4 8" stroke-width="1.5"/>
+  <path d="M400 135L421 182L472 187L433 221L445 271L400 245L355 271L367 221L328 187L379 182L400 135Z" stroke="#ffffff" stroke-width="2.5" fill="#ffffff" fill-opacity="0.1"/>
+  <rect x="28" y="28" width="744" height="464" rx="18" stroke="url(#rim)" stroke-width="1.5"/>
+  <text x="400" y="345" text-anchor="middle" fill="#ffffff" font-family="Inter,Segoe UI,sans-serif" font-size="22" font-weight="700" letter-spacing="4">ACHIEVEMENT 01</text>
+  <text x="400" y="378" text-anchor="middle" fill="#a1a1aa" font-family="Inter,Segoe UI,sans-serif" font-size="14" letter-spacing="2">REPLACE WITH YOUR PHOTO</text>
+</svg>

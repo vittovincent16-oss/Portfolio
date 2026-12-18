@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 820" fill="none">
+  <defs>
+    <radialGradient id="m5" cx="50%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#2c3835"/>
+      <stop offset="100%" stop-color="#050608"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="820" fill="url(#m5)"/>
+  <circle cx="300" cy="295" r="82" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2" fill="#ffffff" fill-opacity="0.06"/>
+  <path d="M160 610C160 505 220 445 300 445C380 445 440 505 440 610" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2" fill="#ffffff" fill-opacity="0.04"/>
+  <rect x="24" y="24" width="552" height="772" rx="22" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1.5"/>
+  <text x="300" y="705" text-anchor="middle" fill="#ffffff" font-family="Inter,Segoe UI,sans-serif" font-size="22" font-weight="700" letter-spacing="5">ME · 05</text>
+  <text x="300" y="738" text-anchor="middle" fill="#a1a1aa" font-family="Inter,Segoe UI,sans-serif" font-size="13" letter-spacing="2">ADD YOUR PHOTO HERE</text>
+</svg>
